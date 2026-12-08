@@ -246,6 +246,10 @@ namespace G_NET106_efcore_03
             db.Courses.Remove(course);
             db.SaveChanges();
 
+            /*
+             enrollments were removed automatically because the relationship between
+             course and enrollment is configured with DeleteBehavior.Cascade
+            */
             Console.WriteLine($"enrollments after delete {db.Enrollments.Count(e => e.CourseId == courseId)}");
         }
     }
